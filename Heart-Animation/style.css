@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  color:#FF69B4;
+  /* color: #FFC0CB; */
+}
+
+.controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+canvas {
+  position: absolute;
+}
+
+svg {
+  position: absolute;
+  display: none;
+}
+
+
+/* TEXT PATCH */
+
+.center-text{
+  position: fixed;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 100;
+  text-align: center;
+  pointer-events: none;
+
+  opacity: 0;
+  /* animation: showText 1s ease forwards;
+  animation-delay: 1.30s; */
+}
+
+.main-text{
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 6px;
+
+  text-shadow:
+      0 0 2px rgba(255,255,255,.25),
+      0 0 5px rgba(255,255,255,.10);
+
+  animation: textPulse 2.8s infinite ease-in-out;
+}
+
+.sub-text{
+  margin-top: 8px;
+  font-size: 20px;
+
+  text-shadow:
+      0 0 2px rgba(255,255,255,.20);
+
+  animation: floatSoft 3s infinite ease-in-out;
+}
+
+@keyframes textPulse{
+  0%{
+      transform: scale(1);
+      opacity: .8;
+  }
+  50%{
+      transform: scale(1.05);
+      opacity: 1;
+  }
+  100%{
+      transform: scale(1);
+      opacity: .8;
+  }
+}
+
+@keyframes floatSoft{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-4px); }
+  100%{ transform: translateY(0px); }
+}
+
+@keyframes showText{
+  from{
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(0.9);
+  }
+
+  to{
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+  }
+}
+
+
+/* HEART CARD */
+
+.heart-card{
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%,-42%);
+  
+  z-index: 100;
+  pointer-events: none;
+  text-align: center;
+
+  padding: 22px 26px;
+  width: 330px;
+  min-height: 100px;
+
+  background: rgba(255, 80, 160, 0.18);
+  /* border: 1px solid rgba(255,182,193,0.35); */
+  border: 1px solid rgba(255, 160, 210, 0.35);
+  box-shadow: 0 0 22px rgba(255,105,180,.28);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 33px;
+
+  opacity: 0;
+}
+
+.card-title{
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.card-message{
+  font-size: 14px;
+  /* line-height: 2.1; */
+  line-height: 1.7;
+  padding: 0 8px;
+}
